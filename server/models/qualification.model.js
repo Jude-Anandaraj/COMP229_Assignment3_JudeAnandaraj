@@ -30,6 +30,15 @@ const QualificationSchema = new mongoose.Schema({
     type: String,
     trim: true,
   },
+  // Extra details shown on the Education page
+  program: { type: String, trim: true }, // e.g. "Game Programming (Co-op)"
+  school: { type: String, trim: true },
+  place: { type: String, trim: true },
+  start: { type: String, trim: true }, // e.g. "January 2026"
+  end: { type: String, trim: true }, // e.g. "December 2028"
+  status: { type: String, trim: true }, // e.g. "In progress"
+  courses: [{ type: String, trim: true }],
+  order: { type: Number, default: 0 }, // position on the page
 });
 
 export default mongoose.model("Qualification", QualificationSchema);

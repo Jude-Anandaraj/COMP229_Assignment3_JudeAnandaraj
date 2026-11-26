@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { profile } from "../data/siteContent.js";
 import { contactsApi } from "../api.js";
+import { useAuth } from "../context/AuthContext.jsx";
 
 const emptyForm = {
   firstName: "",
@@ -52,7 +53,12 @@ function validateContactForm(formValues) {
 
 export default function Contact() {
   const navigate = useNavigate();
-  const [formValues, setFormValues] = useState(emptyForm);
+  const { user } = useAuth();
+  // Signed in: the email is the account's email and cannot be changed
+  const [formValues, setFormValues] = useState(() => ({
+    ...emptyForm,
+    emailAddress: user?.email || "",
+  }));
   const [fieldErrors, setFieldErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [sending, setSending] = useState(false);
@@ -60,6 +66,11 @@ export default function Contact() {
   useEffect(() => {
     document.title = "Contact Me | Jude Anandaraj";
   }, []);
+
+  // Keep the email in step if the user signs in or out on this page
+  useEffect(() => {
+    setFormValues((current) => ({ ...current, emailAddress: user?.email || "" }));
+  }, [user?.email]);
 
   // One change handler for every field. It uses the input's name
   // to know which value in formValues to update.
@@ -229,6 +240,9 @@ export default function Contact() {
                 autoComplete="email"
                 value={formValues.emailAddress}
                 onChange={updateField}
+                readOnly={Boolean(user)}
+                title={user ? "The email of your account" : undefined}
+                style={user ? { opacity: 0.7, cursor: "not-allowed" } : undefined}
                 aria-invalid={Boolean(fieldErrors.emailAddress)}
                 aria-describedby={
                   fieldErrors.emailAddress ? "emailAddress-error" : undefined

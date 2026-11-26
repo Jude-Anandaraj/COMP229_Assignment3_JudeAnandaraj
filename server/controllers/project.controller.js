@@ -27,7 +27,7 @@ const create = async (req, res) => {
 // GET api/projects - get all projects
 const list = async (req, res) => {
   try {
-    let projects = await Project.find();
+    let projects = await Project.find().sort({ order: 1, completion: 1 });
     res.json(projects);
   } catch (err) {
     return res.status(400).json({

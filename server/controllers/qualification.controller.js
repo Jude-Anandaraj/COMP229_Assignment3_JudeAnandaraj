@@ -27,7 +27,7 @@ const create = async (req, res) => {
 // GET api/qualifications - get all qualifications
 const list = async (req, res) => {
   try {
-    let qualifications = await Qualification.find();
+    let qualifications = await Qualification.find().sort({ order: 1, completion: 1 });
     res.json(qualifications);
   } catch (err) {
     return res.status(400).json({
